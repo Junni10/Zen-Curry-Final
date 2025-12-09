@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+            integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+            crossorigin="anonymous" />
+        <link rel="stylesheet" href="styles.css" />
+        <script
+            src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+            integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+            crossorigin="anonymous"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+            integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+            crossorigin="anonymous"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+            integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+            crossorigin="anonymous"></script>
+    </head>
+    
+ <body class="contact">
+     <h1 class="top-banner"><a href="https://zen-curry-express-las-vegas.cloveronline.com/menu/all" target="_blank">Order Online Available! ➜</a></h1>
+      <nav>
+        <div class="hamburger" onclick="toggleMenu()">
+           <img src="hamburger-15.png" alt="Menu" class="hamburger-icon">
+           <img src="hamburger-14.png" alt="Close" class="close-icon">
+        </div>
+        <div class="awning-wrapper">
+           <img src="Images/Zen%20curry%20awning.png" alt="yellow and white awning" class="img-base">
+           <a href ="index.html"></a>
+           <div class="img-overlay-container">
+              <img src="Images/Zen%20Curry.png" alt="zen curry logo" class="img-overlay">
+           </div>
+        </div>
+        <div class="list-container">
+           <ul class="list-left">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="Menu.html">Menu</a></li>
+              <li><a href="Contact.html">Contact</a></li>
+           </ul>
+           <ul class="list-right">
+              <li><a class="rounded-button" id="order-online-button" href="https://zen-curry-express-las-vegas.cloveronline.com/menu/all" target="_blank">Order Online</a></li>
+              <li><a class="socials-intro" href="https://www.instagram.com/zencurryexpress/" target="_blank"><img src="Images/Socials-02.png" alt="Instagram"></a></li>
+              <li><a class="socials-intro" href="https://www.facebook.com/zencurryexpress/" target="_blank"><img src="Images/Socials-01.png" alt="Facebook"></a></li>
+           </ul>
+        </div>
+     </nav>
+      <script>
+         function toggleMenu() {
+             const hamburger = document.querySelector('.hamburger');
+             const listContainer = document.querySelector('.list-container');
+             
+             hamburger.classList.toggle('active');
+             listContainer.classList.toggle('active');
+         }
+         
+         // Close menu when clicking on a link
+         document.querySelectorAll('.list-container a').forEach(link => {
+             link.addEventListener('click', () => {
+                 const hamburger = document.querySelector('.hamburger');
+                 const listContainer = document.querySelector('.list-container');
+                 
+                 hamburger.classList.remove('active');
+                 listContainer.classList.remove('active');
+             });
+         });
+      </script>
+        
+        
+        <div class="responsive-two-columns-contact">
+            
+             <div id="contact-image">
+                <img src="Images/Front%20door.png" alt="Zen curry front door">
+            </div> 
+
+            <div>
+               
+                <h2>Contact Us</h2>
+                
+                <img src="Images/contact-10.png" width="40px"> (702) 912-4404
+                <br>
+                <img src="Images/contact-11.png" width="40px"> zencurryexpresslv@gmail.com
+                <br>
+                <img src="Images/contact-12.png" width="40px"> 7835 S Rainbow Blvd #9, Las Vegas, NV 89139
+                
+                <h2>Business Hours</h2>
+                
+                <img src="Images/contact-13.png" width="40px"> Monday - Sunday  11:00am - 9:30pm
+                <br>
+                <img src="Images/contact-13.png" width="40px">Closed Thanksgiving, Christmas, New Years
+                
+            </div>
+        </div>
+        
+        <br>
+        
+         <div class="form-container">
+        <h1>Send Us a Message!</h1>
+        <form id="contactForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" placeholder="Name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email*" name="email" required>
+                </div>
+            </div>
+
+            <div class="form-row full">
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone Number" name="phone">
+                </div>
+            </div>
+
+            <div class="form-row full">
+                <div class="form-group">
+                    <textarea placeholder="Comment" name="comment" required></textarea>
+                </div>
+            </div>
+
+            <button type="submit">Send</button>
+            <div class="success-message" id="successMessage">Message sent successfully!</div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.querySelector('input[name="name"]').value;
+            const email = document.querySelector('input[name="email"]').value;
+            const phone = document.querySelector('input[name="phone"]').value;
+            const comment = document.querySelector('textarea[name="comment"]').value;
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Reset form
+            this.reset();
+            
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        });
+    </script>
+
+      
+      
+<div class="other-locations">
+    <h2>Our Other Locations</h2>
+</div>
+           
+        <div class="responsive-three-columns-contact">
+            
+             <div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6445.266211121224!2d-115.2094235!3d36.12679530000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c8c6b70b157763%3A0x43618037c7dba25!2sZen%20Curry%20House!5e0!3m2!1sen!2sus!4v1764129016597!5m2!1sen!2sus" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div> 
+            <div>
+               <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3216.490205064348!2d-115.14286320000001!3d36.27615389999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c8e919ac47e219%3A0x2a37ff487e6e22d0!2sZen%20Curry%20House!5e0!3m2!1sen!2sus!4v1764129087496!5m2!1sen!2sus" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3223.7107759099536!2d-115.30435!3d36.10053779999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c8b9d324129a53%3A0x39c7adde0376c7d8!2sZen%20Curry%20West!5e0!3m2!1sen!2sus!4v1764129176718!5m2!1sen!2sus" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+      <footer>
+        <div class="footer-container" id="responsive-two-columns-footer">
+           <div class="footer-logo">
+              <img src="Images/Zen%20Curry.png">
+           </div>
+           <div class="footer-text">
+                    <div class="footer-text-row">
+                       <th scope="row"><img src="Images/footer%20socials-03.png" width="30px" alt="Phone"></th>
+                       <td>(702) 912-4404</td>
+                    </div >
+                    <div class="footer-text-row">
+                       <th scope="row"><img src="Images/footer%20socials-04.png" width="30px" alt="Email"></th>
+                       <td>7835 S Rainbow Blvd #9, Las Vegas, NV 89135</td>
+                    </div>
+                    <div class="footer-text-row">
+                       <th scope="row"><img src="Images/footer-socials.png" width="30px" alt="Clock"></th>
+                       <td>Monday-Sunday 11:00am - 9:30pm</td>
+                    </div>
+                    <div class="footer-text-row">
+                       <td>
+                          <img class="social-img" src="Images/socials.png" width="30px" alt="Instagram">
+                          <img class="social-img" src="Images/socials-08.png" width="30px" alt="Facebook">
+                          <img class="social-img" src="Images/footer%20socials-06.png" width="30px" alt="Ubereats">
+                          <img class="social-img" src="Images/socials-09.png" width="30px" alt="DoorDash">
+                       </td>
+                    </div>
+           </div>
+        </div>
+     </footer> 
+        
+        
+        
+        
+        
+        
+    </body>
+</html>
